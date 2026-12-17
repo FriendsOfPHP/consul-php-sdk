@@ -27,6 +27,9 @@ jobs:
 
       - name: PHPStan
         uses: docker://oskarstark/phpstan-ga
+        env:
+          # The image has no mbstring, but PHPUnit (require-dev) needs it to resolve the dependencies
+          COMPOSER_IGNORE_PLATFORM_REQ: ext-mbstring
         with:
           args: analyse
 
@@ -36,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ["8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
         composer-flags: [""]
         name: [""]
         include:

@@ -2,6 +2,8 @@
 
 ## 5.5.0 (not released yet)
 
+* Add support for PHP 8.6
+
 ## 5.4.0 (2026-09-29)
 
 * Drop support for PHP 8.1
